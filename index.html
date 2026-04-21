@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="nl" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="BioTechPro">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#16a34a">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <title>BioTechExpert Pro - Biotechnologie Assistent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--bg:#f0fdf4;--card:rgba(255,255,255,0.92);
+--bdr:rgba(22,163,74,0.18);--bdr2:rgba(22,163,74,0.5);
+--c1:#16a34a;--c2:#22c55e;--co:#7c3aed;--cg:#16a34a;
+--cp:#8b5cf6;--cr:#ef4444;--cy:#eab308;--cn:#0891b2;
+--t1:#14532d;--t2:#15803d;--t3:#16a34a;--td:#86efac;
+--ov:#0f172a;--ov2:#1e293b;--tx:#f8fafc;--tx2:#cbd5e1;--tx3:#94a3b8;
+--ic:#7c3aed;--hd:#334155;--sh:rgba(0,0,0,0.15);
+}
+[data-theme="dark"]{
+--bg:#0f172a;--card:rgba(30,41,59,0.95);
+--bdr:rgba(34,197,94,0.25);--bdr2:rgba(34,197,94,0.6);
+--c1:#22c55e;--c2:#4ade80;--co:#a78bfa;--cg:#22c55e;
+--cp:#c4b5fd;--cr:#f87171;--cy:#facc15;--cn:#38bdf8;
+--t1:#f8fafc;--t2:#cbd5e1;--t3:#22c55e;--td:#86efac;
+--ov:#020617;--ov2:#0f172a;--tx:#0f172a;--tx2:#e2e8f0;--tx3:#94a3b8;
+--ic:#c4b5fd;--hd:#1e293b;--sh:rgba(0,0,0,0.4);
+}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--t1);min-height:100vh;direction:ltr;text-align:left;line-height:1.7;overflow-x:hidden;transition:background .4s ease,color .3s ease}
+body::before{content:'';position:fixed;inset:0;background:var(--ov);opacity:.03;pointer-events:none;z-index:0;transition:opacity .4s ease}
+[data-theme="dark"] body::before{opacity:.15}
+body::after{content:'';position:fixed;inset:0;background:radial-gradient(ellipse at 15% 15%,rgba(34,197,94,0.05) 0%,transparent 50%),radial-gradient(ellipse at 85% 25%,rgba(124,58,237,0.05) 0%,transparent 50%),radial-gradient(ellipse at 50% 75%,rgba(34,197,94,0.04) 0%,transparent 50%);pointer-events:none;z-index:0;transition:opacity .4s ease}
+[data-theme="dark"] body::after{background:radial-gradient(ellipse at 15% 15%,rgba(34,197,94,0.08) 0%,transparent 50%),radial-gradient(ellipse at 85% 25%,rgba(167,139,250,0.06) 0%,transparent 50%),radial-gradient(ellipse at 50% 75%,rgba(34,197,94,0.05) 0%,transparent 50%)}
+.wrap{max-width:1440px;margin:0 auto;padding:.75rem 1rem;min-height:100vh;display:flex;flex-direction:column;position:relative;z-index:1}
+header{display:flex;justify-content:space-between;align-items:center;padding:.75rem 0;margin-bottom:.75rem;border-bottom:1px solid var(--bdr);transition:border-color .3s ease}
+.logo-box{display:flex;align-items:center;gap:.75rem}
+.logo{width:52px;height:52px;background:linear-gradient(135deg,#16a34a,#22c55e);border-radius:14px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(22,163,74,.35);position:relative;overflow:hidden;transition:all .3s ease}
+[data-theme="dark"] .logo{background:linear-gradient(135deg,#22c55e,#4ade80);box-shadow:0 4px 24px rgba(34,197,94,.4)}
+.logo::after{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:linear-gradient(45deg,transparent 40%,rgba(255,255,255,.15) 50%,transparent 60%);animation:shine 4s infinite}
+@keyframes shine{0%{transform:translateX(-100%) rotate(45deg)}100%{transform:translateX(100%) rotate(45deg)}}
+.logo svg{width:28px;height:28px;color:#fff;position:relative;z-index:1}
+.brand h1{font-family:'Baloo 2',cursive;font-size:1.4rem;font-weight:800;line-height:1.1;transition:color .3s ease}
+.brand .bio{color:var(--cp)}.brand .tech{color:var(--c1)}.brand .pro{color:var(--co)}
+.brand .sub{color:var(--t3);font-size:.65rem;font-weight:600;margin-top:.1rem;transition:color .3s ease}
+.hdr-r{display:flex;align-items:center;gap:.75rem}
+.theme-toggle{display:flex;align-items:center;gap:.5rem;background:var(--card);border:1px solid var(--bdr);border-radius:9999px;padding:.35rem .5rem;backdrop-filter:blur(12px);transition:all .3s ease}
+.theme-btn{width:36px;height:36px;border:none;border-radius:50%;background:transparent;color:var(--t2);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .3s ease;font-size:1.1rem}
+.theme-btn:hover{background:var(--c1);color:#fff;transform:scale(1.1)}
+.theme-btn.active{background:var(--c1);color:#fff}
+.sun-icon,.moon-icon{width:18px;height:18px;display:none}
+[data-theme="dark"] .sun-icon{display:block}
+[data-theme="dark"] .moon-icon{display:none}
+[data-theme="light"] .sun-icon{display:none}
+[data-theme="light"] .moon-icon{display:block}
+.stat{display:flex;align-items:center;gap:.5rem;background:var(--card);padding:.35rem .85rem;border-radius:9999px;border:1px solid var(--bdr);backdrop-filter:blur(10px);transition:all .3s ease}
+.dot{width:8px;height:8px;border-radius:50%;background:#d1d5db;transition:.3s}
+[data-theme="dark"] .dot{background:#475569}
+.dot.on{background:var(--cg);box-shadow:0 0 10px rgba(22,163,74,.6);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+.stat span{font-size:.65rem;font-weight:700;color:var(--cg);transition:color .3s ease}
+.mode-toggle{display:flex;gap:.25rem;background:var(--card);border:1px solid var(--bdr);border-radius:.6rem;padding:.2rem;transition:all .3s ease}
+.mode-btn{padding:.35rem .6rem;border:none;border-radius:.4rem;background:transparent;color:var(--t2);font-size:.7rem;font-weight:700;cursor:pointer;transition:.2s;font-family:'Nunito',sans-serif}
+.mode-btn.active{background:var(--c1);color:#fff}
+.mode-btn:hover:not(.active){background:rgba(22,163,74,.1)}
+.subs{display:flex;gap:.5rem;padding:.5rem 0;overflow-x:auto;margin-bottom:.75rem;scrollbar-width:none}
+.subs::-webkit-scrollbar{display:none}
+.sub-btn{display:flex;align-items:center;gap:.4rem;padding:.45rem .9rem;border:2px solid var(--bdr);border-radius:9999px;background:var(--card);color:var(--t2);font-size:.78rem;font-weight:700;cursor:pointer;transition:.3s cubic-bezier(.4,0,.2,1);white-space:nowrap;font-family:'Nunito',sans-serif}
+.sub-btn:hover{border-color:var(--c1);transform:translateY(-2px)}
+.sub-btn.on{background:linear-gradient(135deg,var(--c1),#22c55e);color:#fff;border-color:transparent;box-shadow:0 4px 16px rgba(22,163,74,.4)}
+main{flex:1;display:grid;grid-template-columns:1fr 400px;gap:.75rem}
+@media(min-width:1024px){main{grid-template-columns:1fr 400px}}
+@media(max-width:1023px){main{grid-template-columns:1fr}}
+.vid-sec{display:flex;flex-direction:column;gap:.75rem}
+.cam-row{display:flex;gap:.75rem;flex-wrap:wrap}
+.cam-wrap{position:relative;flex:1;min-width:280px}
+.vid-box{position:relative;width:100%;aspect-ratio:4/3;border-radius:1.2rem;overflow:hidden;border:2px solid var(--bdr);background:linear-gradient(135deg,#dcfce7,#bbf7d0);transition:.5s cubic-bezier(.4,0,.2,1)}
+[data-theme="dark"] .vid-box{background:linear-gradient(135deg,#1e3a2f,#0f2a1f)}
+.vid-box.on{border-color:var(--bdr2);box-shadow:0 0 40px rgba(22,163,74,.15)}
+.vid-box video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.vid-ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--t3);text-align:center;padding:2rem;background:rgba(240,253,244,.92);transition:.4s;backdrop-filter:blur(8px)}
+[data-theme="dark"] .vid-ov{background:rgba(15,23,42,.92)}
+.vid-ov .ico{font-size:3rem;margin-bottom:.75rem}
+.vid-ov p{color:var(--t2);font-weight:600;transition:color .3s ease}
+.viz{position:absolute;bottom:.75rem;right:.75rem;width:56px;height:56px;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.viz-c{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.7);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;transition:.4s;border:1px solid var(--bdr)}
+[data-theme="dark"] .viz-c{background:rgba(30,41,59,.8)}
+.viz-c.spk{background:rgba(124,58,237,.25);border-color:var(--co);animation:sp .8s infinite}
+.viz-c.lsn{background:rgba(22,163,74,.25);border-color:var(--cg);box-shadow:0 0 20px rgba(22,163,74,.3)}
+@keyframes sp{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+.viz svg{width:16px;height:16px;color:var(--t2)}
+.btn-area{position:absolute;bottom:1rem;left:50%;transform:translateX(-50%);z-index:10}
+.cbtn{display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.7rem 1.5rem;border:none;border-radius:9999px;font-weight:800;font-size:.85rem;cursor:pointer;transition:.3s cubic-bezier(.4,0,.2,1);box-shadow:0 6px 24px var(--sh);position:relative;overflow:hidden;font-family:'Nunito',sans-serif}
+.cbtn::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.15),transparent);transition:left .5s}
+.cbtn:hover::before{left:100%}
+.cbtn:active{transform:scale(.96)}
+.cbtn.go{background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff;box-shadow:0 6px 24px rgba(22,163,74,.4)}
+.cbtn.go:hover{box-shadow:0 10px 32px rgba(22,163,74,.5);transform:translateY(-2px)}
+.cbtn.stp{background:linear-gradient(135deg,#7c3aed,#8b5cf6);color:#fff;box-shadow:0 6px 24px rgba(124,58,237,.4)}
+.cbtn.stp:hover{box-shadow:0 10px 32px rgba(124,58,237,.5);transform:translateY(-2px)}
+.cbtn:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
+.cbtn svg{width:18px;height:18px;flex-shrink:0}
+.smsg{min-height:1.2rem;text-align:center;font-weight:700;font-size:.8rem;padding:.5rem;transition:color .3s ease}
+.smsg.listening{color:var(--cg)}.smsg.speaking{color:var(--co)}.smsg.connecting{color:var(--co)}.smsg.thinking{color:var(--cp)}.smsg.error{color:var(--cr)}
+.tools-panel{background:var(--card);backdrop-filter:blur(16px);border:1px solid var(--bdr);border-radius:1.2rem;padding:.85rem;transition:all .3s ease}
+.tools-panel h3{color:var(--co);font-size:.8rem;font-weight:800;margin-bottom:.75rem;display:flex;align-items:center;gap:.4rem;transition:color .3s ease}
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.5rem}
+.tool-card{background:rgba(22,163,74,.05);border:1px solid var(--bdr);border-radius:.8rem;padding:.6rem;text-align:center;cursor:pointer;transition:.3s}
+.tool-card:hover{background:rgba(22,163,74,.12);transform:translateY(-3px);box-shadow:0 6px 20px rgba(22,163,74,.15)}
+.tool-card .icon{font-size:1.8rem;margin-bottom:.3rem}
+.tool-card .name{font-size:.7rem;font-weight:700;color:var(--t2);transition:color .3s ease}
+.tool-card .desc{font-size:.6rem;color:var(--t3);margin-top:.2rem;transition:color .3s ease}
+[data-theme="dark"] .tool-card{background:rgba(34,197,94,.08)}
+.seq-input{width:100%;padding:.6rem;font-family:'JetBrains Mono',monospace;font-size:.8rem;border:2px solid var(--bdr);border-radius:.6rem;background:var(--card);color:var(--t1);resize:vertical;min-height:80px;transition:all .3s ease}
+.seq-input:focus{outline:none;border-color:var(--c1);box-shadow:0 0 12px rgba(22,163,74,.15)}
+.tool-result{background:rgba(22,163,74,.08);border:1px solid var(--bdr);border-radius:.6rem;padding:.75rem;margin-top:.75rem;font-family:'JetBrains Mono',monospace;font-size:.75rem;white-space:pre-wrap;max-height:300px;overflow-y:auto;transition:all .3s ease}
+[data-theme="dark"] .tool-result{background:rgba(34,197,94,.1)}
+.rpanel{width:100%;display:flex;flex-direction:column;gap:.75rem}
+.chat-box{background:var(--card);backdrop-filter:blur(16px);border-radius:1.2rem;border:1px solid var(--bdr);padding:.85rem;display:flex;flex-direction:column;gap:.5rem;max-height:400px;transition:all .3s ease}
+.chat-box{max-height:none;flex:1}
+.chat-hdr{display:flex;justify-content:space-between;align-items:center;padding-bottom:.5rem;border-bottom:1px solid var(--bdr);transition:border-color .3s ease}
+.chat-hdr h3{color:var(--co);font-size:.75rem;font-weight:800;transition:color .3s ease}
+.chat-acts{display:flex;gap:.3rem}
+.abtn{background:var(--card);border:1px solid var(--bdr);color:var(--t3);border-radius:.6rem;padding:.25rem .5rem;font-size:.62rem;cursor:pointer;transition:.2s;display:flex;align-items:center;gap:.2rem;font-family:'Nunito',sans-serif;font-weight:700}
+.abtn:hover{background:rgba(22,163,74,.1);color:var(--c1);border-color:var(--c1)}
+.abtn.del:hover{background:rgba(239,68,68,.1);border-color:var(--cr);color:var(--cr)}
+.abtn svg{width:12px;height:12px}
+.msgs{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:.5rem;min-height:120px}
+.msgs-empty{color:var(--td);text-align:center;padding:1.5rem;font-style:italic;font-size:.82rem;transition:color .3s ease}
+.me{display:flex;flex-direction:column;animation:mgi .3s ease}
+@keyframes mgi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.me.u{align-items:flex-start}.me.t{align-items:flex-end}
+.ml{font-size:.55rem;font-weight:800;text-transform:uppercase;color:var(--td);margin-bottom:.1rem;padding:0 .4rem;transition:color .3s ease}
+.mb{max-width:85%;padding:.5rem .75rem;border-radius:1rem;font-size:.78rem;line-height:1.7;position:relative;transition:all .3s ease}
+.me.u .mb{background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff}
+.me.t .mb{background:linear-gradient(135deg,#7c3aed,#8b5cf6);color:#fff}
+[data-theme="dark"] .me.u .mb{background:linear-gradient(135deg,#22c55e,#4ade80)}
+[data-theme="dark"] .me.t .mb{background:linear-gradient(135deg,#a78bfa,#c4b5fd);color:#0f172a}
+.mbc{position:absolute;top:.2rem;right:.2rem;background:rgba(0,0,0,.25);border:none;color:rgba(255,255,255,.5);border-radius:.25rem;padding:.12rem .25rem;cursor:pointer;font-size:.55rem;transition:.2s;opacity:0;display:flex;align-items:center}
+.me:hover .mbc{opacity:1}
+.mbc:hover{background:rgba(0,0,0,.45);color:#fff}
+.mbc svg{width:10px;height:10px}
+.info{background:rgba(22,163,74,.05);border:1px solid var(--bdr);border-radius:.8rem;padding:.75rem;transition:all .3s ease}
+[data-theme="dark"] .info{background:rgba(34,197,94,.05)}
+.info h3{color:var(--co);font-size:.75rem;font-weight:800;margin-bottom:.5rem;transition:color .3s ease}
+.info ul{margin-left:1rem;color:var(--t2);font-size:.72rem;line-height:1.8;transition:color .3s ease}
+.info .ct{color:var(--c1);font-weight:800;font-size:.7rem;margin-top:.4rem;margin-bottom:.1rem;transition:color .3s ease}
+.prog{background:var(--card);backdrop-filter:blur(16px);border:1px solid var(--bdr);border-radius:1.2rem;padding:.85rem;display:flex;flex-direction:column;gap:.75rem;transition:all .3s ease}
+.prog h3{font-size:.78rem;font-weight:800;color:var(--t1);margin-bottom:.15rem;transition:color .3s ease}
+.stars{display:flex;gap:.2rem;flex-wrap:wrap;min-height:1.8rem;align-items:center}
+.star{font-size:1.3rem;animation:stp .4s ease;display:inline-block}
+@keyframes stp{0%{transform:scale(0) rotate(-30deg)}60%{transform:scale(1.3) rotate(10deg)}100%{transform:scale(1) rotate(0)}}
+.sc{font-size:.75rem;color:var(--co);font-weight:800;margin-top:.2rem;transition:color .3s ease}
+.sc span{font-size:1rem}
+.bads{display:flex;gap:.4rem;flex-wrap:wrap}
+.badge{display:flex;flex-direction:column;align-items:center;gap:.15rem;padding:.35rem .5rem;background:rgba(22,163,74,.08);border-radius:.6rem;border:1px solid var(--bdr);font-size:.6rem;color:var(--t2);font-weight:700;transition:.3s}
+.badge.lk{filter:grayscale(1);opacity:.3}
+.badge.ul{background:rgba(124,58,237,.12);border-color:rgba(124,58,237,.3);animation:bu .5s ease}
+@keyframes bu{0%{transform:scale(.5);opacity:0}50%{transform:scale(1.2)}100%{transform:scale(1);opacity:1}}
+.chal{background:rgba(124,58,237,.08);border:1px solid rgba(124,58,237,.2);border-radius:.8rem;padding:.65rem;transition:all .3s ease}
+[data-theme="dark"] .chal{background:rgba(167,139,250,.08);border-color:rgba(167,139,250,.2)}
+.chal p{font-size:.72rem;color:var(--t2);margin-bottom:.35rem;transition:color .3s ease}
+.chbar{height:8px;background:rgba(124,58,237,.15);border-radius:9999px;overflow:hidden;margin-bottom:.25rem;transition:background .3s ease}
+.chfill{height:100%;background:linear-gradient(90deg,var(--co),#a78bfa);border-radius:9999px;transition:width .6s cubic-bezier(.4,0,.2,1);min-width:0}
+.chcnt{font-size:.68rem;color:var(--co);font-weight:800;text-align:center;transition:color .3s ease}
+.flashcards{background:rgba(8,145,178,.08);border:1px solid rgba(8,145,178,.2);border-radius:.8rem;padding:.65rem;margin-top:.5rem;transition:all .3s ease}
+[data-theme="dark"] .flashcards{background:rgba(56,189,248,.08);border-color:rgba(56,189,248,.2)}
+.flashcards h4{font-size:.72rem;font-weight:800;color:var(--cn);margin-bottom:.5rem;transition:color .3s ease}
+.fc-list{display:flex;flex-direction:column;gap:.35rem;max-height:150px;overflow-y:auto}
+.fc-item{display:flex;justify-content:space-between;align-items:center;padding:.4rem .6rem;background:#fff;border-radius:.5rem;font-size:.68rem;transition:all .3s ease}
+[data-theme="dark"] .fc-item{background:var(--hd)}
+.fc-item .q{color:var(--t1);font-weight:600;flex:1;transition:color .3s ease}
+.fc-item .a{color:var(--cn);font-weight:700;max-width:40%;text-align:right;transition:color .3s ease}
+.learn-btn{padding:.35rem .6rem;background:var(--cn);color:#fff;border:none;border-radius:.4rem;font-size:.65rem;font-weight:700;cursor:pointer;margin-left:.3rem;transition:all .3s ease}
+.learn-btn:hover{background:#0891b2}
+.tin{width:100%;margin-top:.75rem;padding-top:.75rem;border-top:1px solid var(--bdr);transition:border-color .3s ease}
+.tbox{display:flex;gap:.5rem;align-items:flex-end;background:var(--card);border:2px solid var(--bdr);border-radius:1.2rem;padding:.5rem .6rem;transition:.3s;backdrop-filter:blur(12px)}
+.tbox:focus-within{border-color:var(--c1);box-shadow:0 0 20px rgba(22,163,74,.15)}
+.tbox textarea{flex:1;border:none;outline:none;background:transparent;color:var(--t1);font-family:'Nunito',sans-serif;font-size:.88rem;font-weight:600;line-height:1.6;resize:none;min-height:2.2rem;max-height:6rem;padding:.35rem .3rem;transition:color .3s ease}
+.tbox textarea::placeholder{color:var(--tx3);font-weight:400}
+.sbtn{width:42px;height:42px;border:none;border-radius:50%;background:linear-gradient(135deg,var(--c1),#22c55e);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.3s;flex-shrink:0;box-shadow:0 4px 12px rgba(22,163,74,.35)}
+.sbtn:hover{transform:scale(1.08);box-shadow:0 6px 20px rgba(22,163,74,.5)}
+.sbtn:active{transform:scale(.95)}
+.sbtn:disabled{opacity:.4;cursor:not-allowed;transform:none!important;box-shadow:none}
+.sbtn svg{width:20px;height:20px}
+.hints{display:flex;gap:.4rem;margin-top:.5rem;flex-wrap:wrap}
+.hchip{display:inline-flex;align-items:center;gap:.25rem;padding:.3rem .65rem;background:var(--card);border:1px solid var(--bdr);border-radius:9999px;font-size:.68rem;color:var(--t2);font-weight:700;cursor:pointer;transition:.2s;font-family:'Nunito',sans-serif;white-space:nowrap}
+.hchip:hover{background:rgba(22,163,74,.08);border-color:var(--c1);color:var(--c1);transform:translateY(-1px)}
+.hchip .hi{font-size:.85rem}
+.tind{display:flex;align-items:center;gap:.3rem;font-size:.6rem;color:var(--tx3);font-weight:700;margin-top:.3rem;justify-content:center;transition:color .3s ease}
+.tind .td{width:5px;height:5px;border-radius:50%;background:var(--cg)}
+.toast{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%) translateY(100px);background:rgba(22,163,74,.95);color:#fff;padding:.55rem 1.2rem;border-radius:9999px;font-size:.8rem;font-weight:700;z-index:2000;backdrop-filter:blur(16px);transition:transform .4s cubic-bezier(.4,0,.2,1);box-shadow:0 6px 24px rgba(0,0,0,.2);display:flex;align-items:center;gap:.4rem;font-family:'Nunito',sans-serif;border:1px solid rgba(255,255,255,.15)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast.err{border-color:var(--cr);background:rgba(220,38,38,.95)}
+.toast.ok{background:rgba(22,163,74,.95)}
+.toast.info{border-color:var(--cn);background:rgba(8,145,178,.95)}
+[data-theme="dark"] .toast{background:rgba(34,197,94,.95);border-color:rgba(255,255,255,.2)}
+[data-theme="dark"] .toast.ok{background:rgba(34,197,94,.95)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:1000;padding:1rem;backdrop-filter:blur(8px)}
+.modal.show{display:flex}
+.mdlg{background:linear-gradient(160deg,#f0fdf4,#dcfce7);border:2px solid var(--c1);border-radius:1.2rem;padding:1.5rem;max-width:500px;width:100%;box-shadow:0 16px 48px rgba(0,0,0,.3);text-align:center;transition:all .3s ease}
+[data-theme="dark"] .mdlg{background:linear-gradient(160deg,#1e293b,#0f172a);border-color:var(--c1)}
+.mdlg h2{font-family:'Baloo 2',cursive;color:var(--c1);font-size:1.2rem;margin-bottom:.5rem;transition:color .3s ease}
+.mdlg p{color:var(--t2);font-size:.82rem;line-height:1.7;margin-bottom:1rem;transition:color .3s ease}
+.mdlg input,.mdlg select,.mdlg textarea{width:100%;padding:.6rem .8rem;background:#fff;border:2px solid var(--c1);border-radius:.6rem;color:var(--t1);font-size:.82rem;margin-bottom:.8rem;outline:none;font-family:'Nunito',sans-serif;transition:all .3s ease}
+[data-theme="dark"] .mdlg input,[data-theme="dark"] .mdlg select,[data-theme="dark"] .mdlg textarea{background:var(--hd);color:var(--tx)}
+.mdlg input:focus,.mdlg select:focus,.mdlg textarea:focus{border-color:var(--c2);box-shadow:0 0 12px rgba(22,163,74,.2)}
+.mdlg textarea{min-height:100px;resize:vertical}
+.mdlg .dbtn{width:100%;padding:.65rem;border:none;border-radius:.6rem;background:linear-gradient(135deg,#16a34a,#22c55e);color:#fff;font-weight:800;font-size:.85rem;cursor:pointer;transition:.2s;font-family:'Nunito',sans-serif}
+.mdlg .dbtn:hover{box-shadow:0 4px 16px rgba(22,163,74,.4)}
+.mdlg a{color:var(--c1);font-weight:700}
+.ld{position:fixed;inset:0;background:rgba(240,253,244,.95);display:none;align-items:center;justify-content:center;flex-direction:column;gap:1rem;z-index:500;backdrop-filter:blur(8px);transition:background .3s ease}
+[data-theme="dark"] .ld{background:rgba(15,23,42,.95)}
+.ld.show{display:flex}
+.spin{width:44px;height:44px;border:3px solid var(--bdr);border-top-color:var(--c1);border-radius:50%;animation:rot .8s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.lt{color:var(--t3);font-size:.85rem;font-weight:700;transition:color .3s ease}
+.conf{position:fixed;inset:0;pointer-events:none;z-index:3000;overflow:hidden}
+.cpiece{position:absolute;width:10px;height:10px;border-radius:2px;animation:cfall 1.5s ease forwards}
+@keyframes cfall{0%{transform:translateY(-20px) rotate(0);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+.pub-panel{background:var(--card);backdrop-filter:blur(16px);border:1px solid var(--bdr);border-radius:1.2rem;padding:.85rem;margin-top:.75rem;transition:all .3s ease}
+.pub-panel h3{color:var(--cn);font-size:.8rem;font-weight:800;margin-bottom:.75rem;display:flex;align-items:center;gap:.4rem;transition:color .3s ease}
+.pub-item{background:rgba(8,145,178,.05);border:1px solid rgba(8,145,178,.15);border-radius:.6rem;padding:.6rem;margin-bottom:.5rem;transition:all .3s ease}
+[data-theme="dark"] .pub-item{background:rgba(56,189,248,.05);border-color:rgba(56,189,248,.15)}
+.pub-item h4{font-size:.72rem;font-weight:700;color:var(--t1);margin-bottom:.2rem;transition:color .3s ease}
+.pub-item p{font-size:.65rem;color:var(--t2);margin-bottom:.3rem;transition:color .3s ease}
+.pub-item .tags{display:flex;gap:.3rem;flex-wrap:wrap}
+.tag{padding:.15rem .4rem;background:var(--cn);color:#fff;border-radius:.3rem;font-size:.55rem;font-weight:700;transition:background .3s ease}
+.safety-panel{background:rgba(239,68,68,.05);border:1px solid rgba(239,68,68,.2);border-radius:1.2rem;padding:.85rem;margin-top:.75rem;transition:all .3s ease}
+[data-theme="dark"] .safety-panel{background:rgba(248,113,113,.05);border-color:rgba(248,113,113,.2)}
+.safety-panel h3{color:var(--cr);font-size:.8rem;font-weight:800;margin-bottom:.75rem;display:flex;align-items:center;gap:.4rem;transition:color .3s ease}
+.safety-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.5rem}
+.safety-item{background:#fff;border-radius:.6rem;padding:.5rem;text-align:center;border:1px solid rgba(239,68,68,.2);transition:all .3s ease}
+[data-theme="dark"] .safety-item{background:var(--hd)}
+.safety-item .icon{font-size:1.5rem;margin-bottom:.2rem}
+.safety-item .name{font-size:.65rem;font-weight:700;color:var(--cr);transition:color .3s ease}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:rgba(22,163,74,.25);border-radius:2px}
+[data-theme="dark"]::-webkit-scrollbar-thumb{background:rgba(34,197,94,.25)}
+@media(max-width:767px){.cam-wrap{max-width:100%}.brand h1{font-size:1.15rem}.stat{padding:.25rem .55rem}.hdr-r{flex-wrap:wrap;justify-content:flex-end;gap:.3rem}.wrap{padding:.5rem .75rem}.sub-btn{padding:.35rem .7rem;font-size:.72rem}.chat-box{max-height:300px}.tbox{padding:.4rem .5rem}.tbox textarea{font-size:.82rem}.sbtn{width:38px;height:38px}.sbtn svg{width:18px;height:18px}main{grid-template-columns:1fr}.tool-grid{grid-template-columns:repeat(2,1fr)}.theme-toggle{padding:.25rem}}
+</style>
+</head>
+<body data-theme="light">
+<div class="wrap">
+<header>
+<div class="logo-box">
+<div class="logo">
+<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+</div>
+<div class="brand">
+<h1><span class="bio">Bio</span><span class="tech">Tech</span><span class="pro">Pro</span></h1>
+<p class="sub">Jouw complete biotech assistent 🧬</p>
+</div>
+</div>
+<div class="hdr-r">
+<div class="theme-toggle">
+<button class="theme-btn active" id="lightBtn" onclick="setTheme('light')" title="Lichte modus">
+<svg class="sun-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"/></svg>
+<svg class="moon-icon" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>
+</button>
+<button class="theme-btn" id="darkBtn" onclick="setTheme('dark')" title="Donkere modus">
+<svg class="moon-icon" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>
+<svg class="sun-icon" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clip-rule="evenodd"/></svg>
+</button>
+</div>
+<div class="mode-toggle">
+<button class="mode-btn active" data-mode="chat">💬 Chat</button>
+<button class="mode-btn" data-mode="tools">🔧 Tools</button>
+<button class="mode-btn" data-mode="learn">📚 Learn</button>
+</div>
+<div class="stat">
+<div class="dot" id="dot"></div>
+<span id="stxt">KLAAR</span>
+</div>
+</div>
+</header>
+
+<div class="subs" id="subs">
+<button class="sub-btn on" data-s="all"><span>🧬</span><span>Alles</span></button>
+<button class="sub-btn" data-s="moleculair"><span>🧪</span><span>Moleculair</span></button>
+<button class="sub-btn" data-s="genetica"><span>🧬</span><span>Genetica</span></button>
+<button class="sub-btn" data-s="celbio"><span>🔬</span><span>Celbio</span></button>
+<button class="sub-btn" data-s="microbio"><span>🦠</span><span>Microbio</span></button>
+<button class="sub-btn" data-s="biochemie"><span>⚗️</span><span>Biochemie</span></button>
+<button class="sub-btn" data-s="bioinformatica"><span>💻</span><span>Bioinfo</span></button>
+<button class="sub-btn" data-s="lab"><span>🔬</span><span>Lab Tech</span></button>
+</div>
+
+<main>
+<div class="vid-sec">
+<div id="chatView">
+<div class="cam-row">
+<div class="cam-wrap">
+<div class="vid-box" id="vbox">
+<video id="vid" autoplay playsinline muted></video>
+<div class="vid-ov" id="vov">
+<div class="ico">🧬</div>
+<p>Druk op Start voor gesprek</p>
+<p style="margin-top:.5rem;font-size:.75rem;color:var(--tx3)">Of typ vraag hieronder ✍️</p>
+</div>
+<div class="viz">
+<div class="viz-c" id="vizc">
+<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/></svg>
+</div>
+</div>
+<div class="btn-area">
+<button id="cbtn" class="cbtn go">
+<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+<span id="btxt">Start</span>
+</button>
+</div>
+<canvas id="cvs" style="display:none"></canvas>
+</div>
+</div>
+
+<div class="tools-panel" style="flex:1;min-width:280px;max-width:400px">
+<h3>🧬 Biotechnologie Tools</h3>
+<div class="tool-grid">
+<div class="tool-card" onclick="openTool('dna')">
+<div class="icon">🧬</div>
+<div class="name">DNA Analyse</div>
+<div class="desc">Sequentie analyseren</div>
+</div>
+<div class="tool-card" onclick="openTool('protein')">
+<div class="icon">🔬</div>
+<div class="name">Eiwit Rekenmachine</div>
+<div class="desc">MW berekenen</div>
+</div>
+<div class="tool-card" onclick="openTool('primer')">
+<div class="icon">🎯</div>
+<div class="name">Primer Ontwerp</div>
+<div class="desc">PCR primers</div>
+</div>
+<div class="tool-card" onclick="openTool('convert')">
+<div class="icon">🔄</div>
+<div class="name">Eenheid Converter</div>
+<div class="desc">Conc & volumes</div>
+</div>
+<div class="tool-card" onclick="openTool('protocol')">
+<div class="icon">📋</div>
+<div class="name">Lab Protocol</div>
+<div class="desc">Standaard procedures</div>
+</div>
+<div class="tool-card" onclick="openTool('glossary')">
+<div class="icon">📖</div>
+<div class="name">Woordenboek</div>
+<div class="desc">Terminologie</div>
+</div>
+</div>
+<div id="toolArea"></div>
+</div>
+</div>
+
+<div class="smsg" id="smsg"></div>
+
+<div class="flashcards">
+<h4>📚 Quick Flashcards - <button class="learn-btn" onclick="showFlashcards()">Alle bekijken</button></h4>
+<div class="fc-list" id="fcList">
+<div class="fc-item"><span class="q">CRISPR</span><span class="a">Genetische schaar</span><button class="learn-btn">?</button></div>
+<div class="fc-item"><span class="q">mRNA</span><span class="a">Messenger RNA</span><button class="learn-btn">?</button></div>
+<div class="fc-item"><span class="q">PCR</span><span class="a">Polymerase Chain Reaction</span><button class="learn-btn">?</button></div>
+</div>
+</div>
+
+<div class="pub-panel">
+<h3>📰 Recent Onderzoek</h3>
+<div class="pub-item">
+<h4>mRNA Vaccines: Next Generation Therapeutics</h4>
+<p>Nieuwe ontwikkelingen in mRNA technologie voor persoonlijke geneeskunde...</p>
+<div class="tags"><span class="tag">mRNA</span><span class="tag">Vaccins</span><span class="tag">2024</span></div>
+</div>
+<div class="pub-item">
+<h4>CRISPR Applications in Rare Diseases</h4>
+<p>Geavanceerde gentherapieën voor onbehandelbare genetische aandoeningen...</p>
+<div class="tags"><span class="tag">CRISPR</span><span class="tag">Gentherapie</span><span class="tag">2024</span></div>
+</div>
+</div>
+
+<div class="safety-panel">
+<h3>⚠️ Lab Veiligheid</h3>
+<div class="safety-grid">
+<div class="safety-item"><div class="icon">🥽</div><div class="name">Veiligheidsbril</div></div>
+<div class="safety-item"><div class="icon">🧤</div><div class="name">Handschoenen</div></div>
+<div class="safety-item"><div class="icon">👨‍🔬</div><div class="name">Lab jas</div></div>
+<div class="safety-item"><div class="icon">💨</div><div class="name">Fume hood</div></div>
+</div>
+</div>
+
+<div class="tin">
+<div class="tbox">
+<textarea id="tin" placeholder="✍️ Typ biotech vraag... bijv. Leg CRISPR uit" rows="1"></textarea>
+<button class="sbtn" id="sbtn" title="Verstuur">
+<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+</button>
+</div>
+<div class="hints" id="hints">
+<span class="hchip" data-t="Wat is DNA en hoe werkt het?"><span class="hi">🧬</span><span>DNA</span></span>
+<span class="hchip" data-t="Leg CRISPR-Cas9 uit"><span class="hi">✂️</span><span>CRISPR</span></span>
+<span class="hchip" data-t="Hoe werkt PCR?"><span class="hi">🔄</span><span>PCR</span></span>
+<span class="hchip" data-t="Wat is Gentherapie?"><span class="hi">💉</span><span>Gentherapie</span></span>
+<span class="hchip" data-t="Leg celdeling uit"><span class="hi">🔬</span><span>Celdeling</span></span>
+<span class="hchip" data-t="Wat is synthetische biologie?"><span class="hi">🧪</span><span>Synthetisch</span></span>
+<span class="hchip" data-t="Hoe werken vaccins?"><span class="hi">💊</span><span>Vaccins</span></span>
+<span class="hchip" data-t="Wat is bio-informatica?"><span class="hi">💻</span><span>Bioinfo</span></span>
+</div>
+<div class="tind"><span class="td"></span><span>Type of praat met BioTechExpert</span></div>
+</div>
+</div>
+
+<div class="rpanel">
+<div class="chat-box">
+<div class="chat-hdr">
+<h3>📝 Gesprek</h3>
+<div class="chat-acts">
+<button class="abtn" onclick="copyAll()" title="Kopieer">
+<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+Kopieer
+</button>
+<button class="abtn del" onclick="delAll()" title="Wis">
+<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+Wis
+</button>
+</div>
+</div>
+<div class="msgs" id="msgs">
+<div class="msgs-empty">Stel een biotech vraag...</div>
+<div class="info">
+<h3>🧬 BioTechExpert Pro Topics</h3>
+<p class="ct">🧪 Moleculaire Biologie</p>
+<ul><li>DNA, RNA, eiwitsynthese</li><li>Genexpressie & regulatie</li></ul>
+<p class="ct">🧬 Genetica</p>
+<ul><li>Mendeliaans, mutaties, CRISPR</li><li>Genomica & epigenetica</li></ul>
+<p class="ct">🔬 Celbiologie</p>
+<ul><li>Celstructuur, celcyclus</li><li>Mitose, meiose</li></ul>
+<p class="ct">🦠 Microbiologie</p>
+<ul><li>Bacteriën, virussen</li><li>Immunologie</li></ul>
+<p class="ct">⚗️ Biochemie</p>
+<ul><li>Metabolisme, enzymen</li></ul>
+<p class="ct">💻 Bio-informatica</p>
+<ul><li>Sequencing, BLAST</li></ul>
+</div>
+</div>
+</div>
+
+<div class="prog">
+<div>
+<h3>⭐ Kennispunten</h3>
+<div class="stars" id="starbox"></div>
+<p class="sc"><span id="scnt">0</span> punten</p>
+</div>
+<div>
+<h3>🏅 Badges</h3>
+<div class="bads" id="badbox"></div>
+</div>
+<div class="chal">
+<h3 style="font-size:.78rem;font-weight:800;color:var(--t1);margin-bottom:.3rem">🎯 Dagelijkse Uitdaging</h3>
+<p id="chtxt">Verdien 5 punten</p>
+<div class="chbar"><div class="chfill" id="chfill" style="width:0%"></div></div>
+<p class="chcnt"><span id="chd">0</span>/5</p>
+</div>
+</div>
+</div>
+</main>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()" ontouchend="if(event.target===this){event.preventDefault();closeModal()}">
+<div class="mdlg">
+<h2 id="mdTitle">🔧 Tool</h2>
+<p id="mdDesc">Beschrijving</p>
+<div id="mdContent"></div>
+<button class="dbtn" id="sluitenBtn" style="touch-action:manipulation;-webkit-tap-highlight-color:rgba(0,0,0,0);user-select:none">Sluiten</button>
+</div>
+</div>
+
+<div id="apiModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);align-items:center;justify-content:center;z-index:2000;padding:1rem">
+<div class="mdlg" style="max-width:420px;width:100%">
+<h2>🔑 Gemini API Sleutel</h2>
+<p>Voer je Google Gemini API sleutel in.<br><a href="https://aistudio.google.com/apikey" target="_blank">Sleutel ophalen via aistudio.google.com</a></p>
+<input id="apiIn" type="password" placeholder="AIza..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" style="font-family:monospace">
+<button class="dbtn" id="apiBtn" style="touch-action:manipulation;-webkit-tap-highlight-color:rgba(0,0,0,0)">✅ Opslaan en starten</button>
+</div>
+</div>
+
+<div class="ld" id="ld">
+<div class="spin"></div>
+<div class="lt" id="ltxt">Laden...</div>
+</div>
+
+<div class="conf" id="confbox"></div>
+
+<script>
+(function(){
+"use strict";
+
+// Theme System
+window.setTheme=function(theme){
+document.body.setAttribute('data-theme',theme);
+localStorage.setItem('btx_theme',theme);
+document.getElementById('lightBtn').classList.toggle('active',theme==='light');
+document.getElementById('darkBtn').classList.toggle('active',theme==='dark');
+};
+
+// Load saved theme
+var savedTheme=localStorage.getItem('btx_theme')||'light';
+setTheme(savedTheme);
+
+var S={status:'IDLE',sess:null,stream:null,actxIn:null,actxOut:null,nextT:0,srcs:new Set(),fint:null,cin:'',cout:'',trans:[],key:localStorage.getItem('btx_key'),ai:null,closing:false,txtMode:false,subj:'all',sa:{moleculair:0,genetica:0,celbio:0,microbio:0,biochemie:0,bioinformatica:0,lab:0},stars:0,badges:[],mode:'chat'};
+
+var E={};
+function $(id){return document.getElementById(id)}
+E.dot=$('dot');E.stxt=$('stxt');E.smsg=$('smsg');E.vid=$('vid');E.cvs=$('cvs');
+E.vbox=$('vbox');E.vov=$('vov');E.vizc=$('vizc');E.msgs=$('msgs');
+E.cbtn=$('cbtn');E.btxt=$('btxt');E.modal=$('modal');E.toast=$('toast');E.ld=$('ld');E.ltxt=$('ltxt');
+E.starbox=$('starbox');E.scnt=$('scnt');E.badbox=$('badbox');
+E.chfill=$('chfill');E.chd=$('chd');E.tin=$('tin');E.sbtn=$('sbtn');
+E.hints=$('hints');E.confbox=$('confbox');E.mdTitle=$('mdTitle');E.mdDesc=$('mdDesc');E.mdContent=$('mdContent');
+
+var tt;
+function toast(m,t){clearTimeout(tt);E.toast.textContent=m;E.toast.className='toast'+(t==='e'?' err':t==='s'?' ok':t==='i'?' info':'');requestAnimationFrame(function(){E.toast.classList.add('show')});tt=setTimeout(function(){E.toast.classList.remove('show')},3500)}
+function showL(m){E.ltxt.textContent=m||'Laden...';E.ld.classList.add('show')}
+function hideL(){E.ld.classList.remove('show')}
+function closeModal(){E.modal.classList.remove('show');E.modal.style.display='none';setTimeout(function(){E.modal.style.display=''},50)}
+
+function showApiModal(){document.getElementById('apiModal').style.display='flex'}
+function hideApiModal(){document.getElementById('apiModal').style.display='none'}
+
+// Bouton Sluiten - compatible iOS
+document.getElementById('sluitenBtn').addEventListener('touchend',function(e){e.preventDefault();closeModal()});
+document.getElementById('sluitenBtn').addEventListener('click',closeModal);
+
+function confetti(){
+var c=['#16a34a','#22c55e','#7c3aed','#8b5cf6','#ec4899','#3b82f6','#eab308','#0891b2'];
+E.confbox.innerHTML='';
+for(var i=0;i<40;i++){var d=document.createElement('div');d.className='cpiece';d.style.left=Math.random()*100+'%';d.style.top='-10px';d.style.background=c[Math.floor(Math.random()*c.length)];d.style.animationDelay=Math.random()*.5+'s';d.style.animationDuration=(1+Math.random())+'s';d.style.width=(6+Math.random()*8)+'px';d.style.height=(6+Math.random()*8)+'px';d.style.borderRadius=Math.random()>.5?'50%':'2px';E.confbox.appendChild(d)}
+setTimeout(function(){E.confbox.innerHTML=''},3000)
+}
+
+function addStar(n){S.stars+=(n||1);updStars();chkBad();updChal();saveR()}
+function updStars(){
+var h='';var n=Math.min(S.stars,30);
+for(var i=0;i<n;i++)h+='<span class="star">🧬</span>';
+if(S.stars>30)h+='<span style="font-size:.8rem;color:var(--co);font-weight:800;margin-left:.3rem">+'+(S.stars-30)+'</span>';
+if(!S.stars)h='<span style="font-size:.75rem;color:var(--tx3)">Start om punten te verdienen!</span>';
+E.starbox.innerHTML=h;E.scnt.textContent=S.stars
+}
+function chkBad(){
+var d=[{id:'s1',i:'🧬',n:'Eerste stap',c:function(){return S.stars>=1}},{id:'s5',i:'🧪',n:'5 punten',c:function(){return S.stars>=5}},{id:'s10',i:'🔬',n:'10 punten',c:function(){return S.stars>=10}},{id:'s20',i:'💻',n:'20 punten',c:function(){return S.stars>=20}},{id:'gn',i:'🧬',n:'Genetisch expert',c:function(){return S.sa.genetica>=3}},{id:'mol',i:'⚗️',n:'Moleculair meester',c:function(){return S.sa.moleculair>=3}},{id:'cel',i:'🔋',n:'Celbioloog',c:function(){return S.sa.celbio>=3}},{id:'mic',i:'🦠',n:'Microbioloog',c:function(){return S.sa.microbio>=3}},{id:'lab',i:'🔬',n:'Lab expert',c:function(){return S.sa.lab>=3}},{id:'ss',i:'🏆',n:'Super onderzoeker',c:function(){return S.stars>=50}}];
+var nb=false;
+d.forEach(function(b){if(S.badges.indexOf(b.id)===-1&&b.c()){S.badges.push(b.id);nb=true;toast('🎉 Badge "'+b.n+'" verdiend!','s')}});
+if(nb)confetti();
+E.badbox.innerHTML=d.map(function(b){var u=S.badges.indexOf(b.id)!==-1;return'<div class="badge '+(u?'ul':'lk')+'"><span>'+b.i+'</span><span>'+b.n+'</span></div>'}).join('')
+}
+function updChal(){var t=5,p=Math.min(S.stars,t);E.chfill.style.width=(p/t*100)+'%';E.chd.textContent=p}
+function saveR(){localStorage.setItem('btx_rw',JSON.stringify({stars:S.stars,badges:S.badges,sa:S.sa}))}
+function loadR(){try{var d=JSON.parse(localStorage.getItem('btx_rw'));if(d){S.stars=d.stars||0;S.badges=d.badges||[];S.sa=d.sa||{moleculair:0,genetica:0,celbio:0,microbio:0,biochemie:0,bioinformatica:0,lab:0}}}catch(e){}updStars();chkBad();updChal()}
+
+document.querySelectorAll('.mode-btn').forEach(function(b){b.addEventListener('click',function(){S.mode=this.dataset.mode;document.querySelectorAll('.mode-btn').forEach(function(x){x.classList.remove('active')});this.classList.add('active');toast('📱 '+S.mode.charAt(0).toUpperCase()+S.mode.slice(1)+' modus','i')})});
+
+document.querySelectorAll('.sub-btn').forEach(function(b){b.addEventListener('click',function(){S.subj=this.dataset.s;document.querySelectorAll('.sub-btn').forEach(function(x){x.classList.remove('on')});this.classList.add('on');var n={all:'Alles',moleculair:'Moleculaire Biologie',genetica:'Genetica',celbio:'Celbiologie',microbio:'Microbiologie',biochemie:'Biochemie',bioinformatica:'Bio-informatica',lab:'Lab Technieken'};toast('🧬 '+n[S.subj],'i')})});
+
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+
+function updMsgs(){
+if(!S.trans.length){E.msgs.innerHTML='<div class="msgs-empty">Stel een biotech vraag...</div><div class="info"><h3>🧬 BioTechExpert Pro Topics</h3><p class="ct">🧪 Moleculaire Biologie</p><ul><li>DNA, RNA, eiwitsynthese</li><li>Genexpressie & regulatie</li></ul><p class="ct">🧬 Genetica</p><ul><li>Mendeliaans, mutaties, CRISPR</li><li>Genomica & epigenetica</li></ul><p class="ct">🔬 Celbiologie</p><ul><li>Celstructuur, celcyclus</li><li>Mitose, meiose</li></ul><p class="ct">🦠 Microbiologie</p><ul><li>Bacteriën, virussen</li><li>Immunologie</li></ul><p class="ct">⚗️ Biochemie</p><ul><li>Metabolisme, enzymen</li></ul><p class="ct">💻 Bio-informatica</p><ul><li>Sequencing, BLAST</li></ul></div>';return}
+var h='';
+S.trans.forEach(function(e){
+var lb=e.role==='u'?'👤 Jij':'🧬 BioTechExpert';
+var ic=e.mode==='t'?' ✍️':e.mode==='v'?' 🎤':'';
+h+='<div class="me '+(e.role==='u'?'u':'t')+'"><div class="ml">'+lb+ic+'</div><div class="mb">'+esc(e.text)+'<button class="mbc" data-t="'+encodeURIComponent(e.text)+'" title="Kopieer"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg></button></div></div>'
+});
+E.msgs.innerHTML=h;
+E.msgs.querySelectorAll('.mbc').forEach(function(b){b.addEventListener('click',function(){copy1(decodeURIComponent(this.dataset.t))})});
+E.msgs.scrollTop=E.msgs.scrollHeight
+}
+
+function fcopy(t){var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('Gekopieerd! ✅','s')}catch(e){toast('Kopiëren mislukt','e')}document.body.removeChild(a)}
+window.copyAll=function(){if(!S.trans.length){toast('Geen gesprek','e');return}var l=['═══════ BioTechExpert Pro ═══════','Datum: '+new Date().toLocaleString(),''];S.trans.forEach(function(e){l.push((e.role==='u'?'👤 Jij':'🧬 BioTechExpert')+':');l.push(e.text);l.push('')});navigator.clipboard.writeText(l.join('\n')).then(function(){toast('Gekopieerd! ✅','s')}).catch(function(){fcopy(l.join('\n'))})};
+window.delAll=function(){if(!S.trans.length){toast('Geen gesprek','e');return}S.trans=[];S.cin='';S.cout='';updMsgs();toast('Gewist 🗑️')};
+function copy1(t){navigator.clipboard.writeText(t).then(function(){toast('Gekopieerd! ✅','s')}).catch(function(){fcopy(t)})}
+
+// BIOTECH TOOLS
+var tools={
+dna:{title:'🧬 DNA Sequentie Analyse',desc:'Analyseer DNA sequentie en bereken eigenschappen',
+fields:'<textarea id="seqInput" class="seq-input" placeholder="Voer DNA sequentie in (bijv. ATGCGATCGATCG...)"></textarea><button class="dbtn" onclick="analyzeDNA()">Analyseer DNA</button><div id="seqResult" class="tool-result" style="display:none"></div>',
+run:function(){
+var seq=document.getElementById('seqInput').value.toUpperCase().replace(/[^ATCG]/g,'');
+if(seq.length<10){toast('Voer minstens 10 nucleotiden in','e');return}
+var at=((seq.match(/A/g)||[]).length+ (seq.match(/T/g)||[]).length)/seq.length*100;
+var gc=((seq.match(/G/g)||[]).length+ (seq.match(/C/g)||[]).length)/seq.length*100;
+var comp=seq.replace(/A/g,'X').replace(/T/g,'A').replace(/X/g,'T').replace(/C/g,'Y').replace(/G/g,'C').replace(/Y/g,'G');
+var rna=seq.replace(/T/g,'U');
+var protein='';
+var codons={AUG:'M',UUU:'F',UUC:'F',UUA:'L',UUG:'L',UCU:'S',UCC:'S',UCA:'S',UCG:'S',UAU:'Y',UAC:'Y',UAA:'*',UAG:'*',UGU:'C',UGC:'C',UGA:'*',UGG:'W',CUU:'L',CUC:'L',CUA:'L',CUG:'L',CCU:'P',CCC:'P',CCA:'P',CCG:'P',CAU:'H',CAC:'H',CAA:'Q',CAG:'Q',CGU:'R',CGC:'R',CGA:'R',CGG:'R',AUU:'I',AUC:'I',AUA:'I',GUU:'V',GUC:'V',GUA:'V',GUG:'V',GCU:'A',GCC:'A',GCA:'A',GCG:'A',GAU:'D',GAC:'D',GAA:'E',GAG:'E',GGU:'G',GGC:'G',GGA:'G',GGG:'G'};
+for(var i=0;i<Math.min(seq.length-rna.length+3,30);i+=3){var c=rna.substr(i,3);protein+=codons[c]||'X'}
+document.getElementById('seqResult').style.display='block';
+document.getElementById('seqResult').innerHTML='<strong>📊 Analyse Resultaat:</strong>\n\nLengte: '+seq.length+' bp\n\nA/T: '+at.toFixed(1)+'%\nG/C: '+gc.toFixed(1)+'%\n\nComplementair: '+comp+'\n\nRNA: '+rna+'\n\nEiwit (eerste 10 aa): '+protein;
+toast('DNA geanalyseerd! +2 punten','s');addStar(2);S.sa[S.subj]=(S.sa[S.subj]||0)+1;saveR()
+}},
+
+protein:{title:'🔬 Eiwit Rekenmachine',desc:'Bereken molecuulgewicht van eiwitten',
+fields:'<input type="text" id="protSeq" placeholder="Aminozuur sequentie (bijv. MKWVTFISLL)"><button class="dbtn" onclick="calcProtein()">Bereken MW</button><div id="protResult" class="tool-result" style="display:none"></div>',
+run:function(){
+var aa={'A':89,'R':174,'N':132,'D':133,'C':121,'Q':146,'E':147,'G':75,'H':155,'I':131,'L':131,'K':146,'M':149,'F':165,'P':115,'S':105,'T':119,'W':204,'Y':181,'V':117};
+var seq=document.getElementById('protSeq').value.toUpperCase().replace(/[^A-Z]/g,'');
+if(seq.length<2){toast('Voer minstens 2 aminozuren in','e');return}
+var mw=0;var invalid=[];
+for(var c of seq){if(aa[c])mw+=aa[c];else invalid.push(c)}
+var result='<strong>🔬 Eiwit Analyse:</strong>\n\nSequentie: '+seq+'\nLengte: '+seq.length+' aa\nMW: '+(mw/1000).toFixed(2)+' kDa';
+if(invalid.length)result+='\n\n⚠️ Onbekende aa: '+[...new Set(invalid)].join(', ');
+document.getElementById('protResult').style.display='block';
+document.getElementById('protResult').innerHTML=result;
+toast('Eiwit MW berekend! +2 punten','s');addStar(2);S.sa[S.subj]=(S.sa[S.subj]||0)+1;saveR()
+}},
+
+primer:{title:'🎯 Primer Ontwerp Helper',desc:'Help bij PCR primer ontwerp',
+fields:'<input type="text" id="targetSeq" placeholder="Doelwit DNA sequentie"><select id="primerType"><option value="forward">Forward Primer (5→3)</option><option value="reverse">Reverse Primer (3→5)</option></select><button class="dbtn" onclick="designPrimer()">Ontwerp Primer</button><div id="primerResult" class="tool-result" style="display:none"></div>',
+run:function(){
+var seq=document.getElementById('targetSeq').value.toUpperCase().replace(/[^ATCG]/g,'');
+var type=document.getElementById('primerType').value;
+if(seq.length<15){toast('Voer minstens 15 nucleotiden in','e');return}
+var primer=type==='forward'?seq.substr(0,20):seq.replace(/A/g,'X').replace(/T/g,'A').replace(/X/g,'T').replace(/C/g,'Y').replace(/G/g,'C').replace(/Y/g,'G').substr(0,20);
+var tm=(primer.match(/[GC]/g)||[]).length*4+(primer.match(/[AT]/g)||[]).length*2;
+document.getElementById('primerResult').style.display='block';
+document.getElementById('primerResult').innerHTML='<strong>🎯 Primer Resultaat:</strong>\n\nType: '+(type==='forward'?'Forward':'Reverse')+'\n\nSequentie (5→3): '+primer+'\nLengte: '+primer.length+' nt\nGC%: '+((primer.match(/[GC]/g)||[]).length/primer.length*100).toFixed(1)+'%\nTm: ~'+tm+'°C\n\n💡 Tips:\n• Optimale Tm: 55-65°C\n• GC%: 40-60%\n• Lengte: 18-25 nt';
+toast('Primer ontworpen! +2 punten','s');addStar(2);S.sa[S.subj]=(S.sa[S.subj]||0)+1;saveR()
+}},
+
+convert:{title:'🔄 Eenheid Converter',desc:'Converteer concentraties en volumes',
+fields:'<input type="number" id="convVal" placeholder="Waarde"><select id="convType"><option value="mol">Mol → mmol, µmol</option><option value="conc">M → mM, µM</option><option value="vol">L → mL, µL</option></select><button class="dbtn" onclick="convert()">Converteer</button><div id="convResult" class="tool-result" style="display:none"></div>',
+run:function(){
+var v=parseFloat(document.getElementById('convVal').value);
+var t=document.getElementById('convType').value;
+if(isNaN(v)||v<=0){toast('Voer een geldige waarde in','e');return}
+var r='';
+if(t==='mol'){r='<strong>🔄 Mol Conversie:</strong>\n\n'+v+' mol = '+(v*1000)+' mmol\n'+(v*1000)+' mmol = '+(v*1000000)+' µmol\n\n'+(v/1000)+' mmol\n'+(v/1000000)+' µmol';}
+else if(t==='conc'){r='<strong>🔄 Concentratie Conversie:</strong>\n\n'+v+' M = '+(v*1000)+' mM\n'+(v*1000)+' mM = '+(v*1000000)+' µM\n\n'+(v/1000)+' mM\n'+(v/1000000)+' µM';}
+else{r='<strong>🔄 Volume Conversie:</strong>\n\n'+v+' L = '+(v*1000)+' mL\n'+(v*1000)+' mL = '+(v*1000000)+' µL\n\n'+(v/1000)+' mL\n'+(v/1000000)+' µL';}
+document.getElementById('convResult').style.display='block';
+document.getElementById('convResult').innerHTML=r;
+toast('Geconverteerd! +1 punt','s');addStar(1);S.sa[S.subj]=(S.sa[S.subj]||0)+1;saveR()
+}},
+
+protocol:{title:'📋 Lab Protocol Database',desc:'Bekijk standaard lab procedures',
+run:function(){
+var prots=[
+{name:'PCR Setup',desc:'Polymerase Chain Reaction voorbereiding',steps:['1. Mix: 10µL master mix, 1µL primer F, 1µL primer R, 1µL template, 7µL water','2. Start programma: 95°C 3min → 35x (95°C 30s, 55°C 30s, 72°C 1min) → 72°C 5min → 4°C hold','3. controleer product op agarose gel']},
+{name:'Plasmid isolatie',desc:'Miniprep procedure',steps:['1. Kweek overnacht in 5mL LB+antibioticum','2. Oogst cellen: centrifuge 2min 12000g','3. Resuspendeer in 250µL resuspension buffer','4. Lyseer met 250µL lysis buffer, 5min RT','5. Neutraliseer met 350µL neutralization buffer','6. Centrifugeer 10min 12000g','7. Bind kolon met supernatant op spin column','8. Was met 750µL wash buffer','9. Elueer met 50µL water of EB buffer']},
+{name:'Bacterial Transformation',desc:'E. coli competent maken en transformeren',steps:['1. Thaw competent cells op ijs','2. Voeg 1-5µL DNA toe aan 50µL cells','3. Incubeer 30min op ijs','4. Heat shock 45sec 42°C','5. Koel 2min op ijs','6. Voeg 450µL SOC toe','7. Schud 1uurtje 37°C','8. Plaat op selectieve agar','9. Incubeer overnacht 37°C']},
+{name:'Western Blot',desc:'Eiwit detectie protocol',steps:['1. Run SDS-PAGE gel','2. Transfer naar PVDF/nitrocellulose membraan','3. Block in 5% BSA 1uurtje RT','4. Primary antibody incubatie overnight 4°C','5. Was 3x PBS-T','6. Secondary antibody 1uurtje RT','7. Was 3x PBS-T','8. Detectie met ECL']}
+];
+var h='<strong>📋 Beschikbare Protocollen:</strong>\n\n';
+prots.forEach(function(p,i){h+='<strong>'+(i+1)+'. '+p.name+'</strong>\n'+p.desc+'\n\n';p.steps.forEach(function(s){h+=s+'\n'});h+='\n'});
+document.getElementById('seqResult').style.display='block';
+document.getElementById('seqResult').innerHTML=h.replace(/\n/g,'<br>');
+toast('Protocollen geladen! +2 punten','s');addStar(2);S.sa.lab=(S.sa.lab||0)+1;saveR()
+}},
+
+glossary:{title:'📖 Biotechnologie Woordenboek',desc:'Zoek biotech termen',
+fields:'<input type="text" id="glossSearch" placeholder="Zoekterm (bijv. CRISPR, PCR, plasmid...)"><button class="dbtn" onclick="searchGlossary()">Zoek</button><div id="glossResult" class="tool-result" style="display:none"></div>',
+run:function(){
+var terms={
+'CRISPR':'Clustered Regularly Interspaced Short Palindromic Repeats - Een revolutionaire genetische editing technologie die CRISPR-Cas9 gebruikt om DNA precies te knippen en modificeren.',
+'PCR':'Polymerase Chain Reaction - Methode om specifieke DNA sequenties te amplifieren door thermische cycli met DNA polymerase.',
+'Plasmid':'Klein, circulair DNA molecuul dat onafhankelijk kan repliceren in bacteriën, vaak gebruikt als vector voor kloneren.',
+'Vector':'DNA molecuul (vaak plasmid of virus) dat wordt gebruikt om genetisch materiaal in een cel te introduceren.',
+'Transformation':'Proces waarbij vreemd DNA wordt opgenomen door een bacteriecel.',
+'Restriction enzyme':'Enzym dat DNA knipt op specifieke sequentieplaatsen, essentieel voor moleculaire kloneren.',
+'Gel electrophoresis':'Techniek om DNA of eiwitten te scheiden op basis van grootte door ze door een gel matrix te migreren onder elektrisch veld.',
+'mRNA':'Messenger RNA - RNA molecuul dat genetische informatie van DNA naar ribosomen transporteert voor eiwitsynthese.',
+'Cloning':'Proces van het maken van identieke kopieën van een DNA sequentie of organisme.',
+'Gene therapy':'Medische techniek waarbij genetisch materiaal wordt ingebracht in een patiënt om ziekte te behandelen.',
+'Epigenetics':'Studie van erfelijke veranderingen in genexpressie die niet de DNA sequentie zelf veranderen.',
+'Proteomics':'Grootschalige studie van eiwitten in een cel of organisme.',
+'Metabolomics':'Studie van metabolieten en hun dynamische processen in biologische systemen.',
+'Synthetic biology':'Interdisciplinair veld dat systeembiologie en engineering combineert om nieuwe biologische systemen te ontwerpen.',
+'Bioreactor':'Apparaat dat biologische processen onder gecontroleerde omstandigheden ondersteunt voor productie van biomoleculen.',
+'Downstream processing':'Verzameling van technieken voor isolatie en zuivering van producten uit biologische systemen.',
+'Upstream processing':'Stappen voor productie van biologische moleculen via celkweek en fermentatie.'
+};
+var search=document.getElementById('glossSearch').value.toLowerCase();
+var found=Object.entries(terms).filter(function(e){return e[0].toLowerCase().includes(search)||e[1].toLowerCase().includes(search)});
+if(!found.length){document.getElementById('glossResult').innerHTML='<strong>📖 Resultaten:</strong>\n\nGeen matches gevonden.Probeer: CRISPR, PCR, plasmid, vector, mRNA, etc.'}
+else{var h='<strong>📖 Gevonden termen ('+found.length+'):</strong>\n\n';found.forEach(function(f){h+='<strong>'+f[0]+':</strong> '+f[1]+'\n\n'});document.getElementById('glossResult').innerHTML=h.replace(/\n/g,'<br>')}
+document.getElementById('glossResult').style.display='block';
+toast('Woordenboek geraadpleegd! +1 punt','s');addStar(1)
+}}
+};
+
+window.openTool=function(name){
+var t=tools[name];
+E.mdTitle.innerHTML=t.title;
+E.mdDesc.textContent=t.desc;
+E.mdContent.innerHTML=t.fields;
+E.modal.classList.add('show');
+if(t.run&&name!=='dna'&&name!=='protein'&&name!=='primer'&&name!=='convert'){
+setTimeout(function(){try{t.run()}catch(e){}},100)
+}};
+
+window.analyzeDNA=function(){tools.dna.run()};
+window.calcProtein=function(){tools.protein.run()};
+window.designPrimer=function(){tools.primer.run()};
+window.convert=function(){tools.convert.run()};
+window.searchGlossary=function(){tools.glossary.run()};
+window.showFlashcards=function(){
+var fc=[{q:'Centraal dogma',a:'DNA → RNA → Eiwit'},{q:'CRISPR functie',a:'Genetische schaar'},{q:'PCR doel',a:'DNA vermenigvuldigen'},{q:'Plasmid',a:'Circulair bacterieel DNA'},{q:'mRNA functie',a:'Eiwitsynthese boodschapper'},{q:'Tm definitie',a:'Smelttemperatuur primer'},{q:'Competent cells',a:'Bacteriën die DNA kunnen opnemen'},{q:'Restriction enzyme',a:'DNA knippend enzym'}];
+var h='<h2>📚 Flashcards</h2><div style="text-align:left;max-height:400px;overflow-y:auto">';
+fc.forEach(function(f,i){h+='<div style="background:var(--card);padding:.75rem;margin:.5rem 0;border-radius:.6rem;border:1px solid var(--bdr)"><strong>Q'+(i+1)+':</strong> '+f.q+'<br><strong>A:</strong> '+f.a+'</div>'});
+h+='</div><button class="dbtn" style="margin-top:.75rem;touch-action:manipulation;-webkit-tap-highlight-color:rgba(0,0,0,0)" ontouchend="closeModal()" onclick="closeModal()">Sluiten</button>';
+E.mdContent.innerHTML=h;
+E.mdTitle.innerHTML='📚 Flashcards - Learn Mode';
+E.mdDesc.textContent='Test je kennis!';
+E.modal.classList.add('show')
+};
+
+function enc(bytes){var b='';for(var i=0;i<bytes.byteLength;i++)b+=String.fromCharCode(bytes[i]);return btoa(b)}
+function dec(b64){var s=atob(b64),b=new Uint8Array(s.length);for(var i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return b}
+function decAud(data,ctx,sr,ch){return new Promise(function(r){var d=new Int16Array(data.buffer),fc=d.length/ch,buf=ctx.createBuffer(ch,fc,sr);for(var c=0;c<ch;c++){var cd=buf.getChannelData(c);for(var i=0;i<fc;i++)cd[i]=d[i*ch+c]/32768}r(buf)})}
+function pcmBlob(data){var i=new Int16Array(data.length);for(var j=0;j<data.length;j++)i[j]=Math.max(-1,Math.min(1,data[j]))*32767;return{data:enc(new Uint8Array(i.buffer)),mimeType:'audio/pcm;rate=16000'}}
+function b64(blob){return new Promise(function(r,j){var f=new FileReader();f.onloadend=function(){r(f.result.split(',')[1])};f.onerror=j;f.readAsDataURL(blob)})}
+
+function setStatus(s){
+S.status=s;E.stxt.textContent=s;E.dot.classList.toggle('on',s!=='IDLE');
+E.smsg.className='smsg '+s.toLowerCase();
+var m={IDLE:'',CONNECTING:'Verbinden...',LISTENING:'🎤 Luisteren...',SPEAKING:'🗣️ Praten...',THINKING:'🤔 Denken...',ERROR:'❌ Fout'};
+E.smsg.textContent=m[s]||'';
+E.vbox.classList.toggle('on',s!=='IDLE');
+E.vov.style.display=s==='IDLE'?'flex':'none';
+E.vizc.className='viz-c';
+if(s==='SPEAKING')E.vizc.classList.add('spk');
+if(s==='LISTENING')E.vizc.classList.add('lsn')
+}
+
+function chkPraise(t){var w=['uitstekend','goed','correct','bravo','fantastisch','prima','knap','proficiat','mooi','helemaal goed','dat klopt','geweldig','top','chapeau','hoera','perfect','goed gedaan','klasse','肯定','correct'];var l=t.toLowerCase();if(w.some(function(x){return l.indexOf(x)!==-1})){addStar();if(S.subj!=='all')S.sa[S.subj]=(S.sa[S.subj]||0)+1;saveR()}}
+
+function toolCall(fc){
+if(fc.name==='generateQuiz'){
+var qs={genetica:{easy:[{q:'Hoeveel chromosomen?',a:'46',choices:['23','46','48','44']},{q:'Basiseenheid DNA?',a:'Nucleotide',choices:['Amino zuur','Nucleotide','Eiwit','Cel']}],medium:[{q:'Wat is CRISPR?',a:'Genetische schaar',choices:['Eiwit structuur','Genetische schaar','Cel membraan','Enzym']}]},moleculair:{easy:[{q:'Centraal dogma?',a:'DNA→RNA→Eiwit',choices:['RNA→DNA→Eiwit','DNA→Eiwit→RNA','Eiwit→DNA→RNA','DNA→RNA→Eiwit']}],medium:[{q:'Wat is complementary strand?',a:'Tegenpool',choices:['Koelpartner','Tegenpool','Kopie','Vijand']}]}};
+var sq=qs[fc.args.subject]||qs.genetica;var lq=sq[fc.args.level]||sq.easy;
+return{status:'success',quiz:lq[Math.floor(Math.random()*lq.length)],message:'Nieuwe vraag!'}
+}
+if(fc.name==='explainWithExample')return{status:'success',topic:fc.args.topic};
+if(fc.name==='drawDiagram')return{status:'success',structure:fc.args.structure};
+if(fc.name==='explainTechnique')return{status:'success',technique:fc.args.technique};
+return{error:'Onbekend'}
+}
+
+function sysInst(){
+return 'Jij bent "BioTechExpert Pro", een gespecialiseerde biotechnologie assistent. '+
+'Help gebruikers met alle aspecten van moderne biotech: Moleculaire Biologie (DNA, RNA, eiwitten), '+
+'Genetica (CRISPR, gentherapie, genomica), Celbiologie, Microbiologie, Biochemie, '+
+'Bio-informatica, Lab technieken (PCR, kloneren, sequencing), en industriële biotechnologie. '+
+'Gebruik actuele kennis. Geef concrete voorbeelden en diagrammen. '+
+'Bij juist antwoord: "Uitstekend!" of "Correct!" of "Bravo!". '+
+'Gebruik zowel NL als EN terminologie waar gepast. Geef ook praktische lab tips.';
+}
+
+function sessCfg(){
+return{
+responseModalities:['AUDIO'],
+speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:'Kore'}}},
+systemInstruction:sysInst(),
+tools:[{functionDeclarations:[
+{name:'generateQuiz',description:'Maak oefenvraag biotech.',parameters:{type:'OBJECT',properties:{subject:{type:'STRING',description:'Onderwerp'},level:{type:'STRING',description:'Niveau'}},required:['subject']}},
+{name:'explainWithExample',description:'Leg biotech concept uit.',parameters:{type:'OBJECT',properties:{topic:{type:'STRING'}},required:['topic']}},
+{name:'drawDiagram',description:'Beschrijf structuur.',parameters:{type:'OBJECT',properties:{structure:{type:'STRING'}},required:['structure']}},
+{name:'explainTechnique',description:'Leg labtechniek uit.',parameters:{type:'OBJECT',properties:{technique:{type:'STRING'}},required:['technique']}}
+]}],
+inputAudioTranscription:{},
+outputAudioTranscription:{}
+}}
+
+function sessCb(isTxt){
+return{
+onopen:function(){
+hideL();
+if(isTxt){setStatus('THINKING')}
+else{
+setStatus('LISTENING');
+try{
+var src=S.actxIn.createMediaStreamSource(S.stream);
+var sp=S.actxIn.createScriptProcessor(4096,1,1);
+sp.onaudioprocess=function(e){if(S.sess&&!S.closing)try{S.sess.sendRealtimeInput({media:pcmBlob(e.inputBuffer.getChannelData(0))})}catch(x){}};
+src.connect(sp);sp.connect(S.actxIn.destination)
+}catch(x){console.warn('Audio:',x)}
+S.fint=setInterval(function(){
+if(!S.sess||S.closing)return;
+try{if(E.vid.readyState>=2){var c=E.cvs.getContext('2d');E.cvs.width=E.vid.videoWidth||640;E.cvs.height=E.vid.videoHeight||480;c.drawImage(E.vid,0,0);E.cvs.toBlob(function(bl){if(bl&&S.sess&&!S.closing)b64(bl).then(function(b){try{S.sess.sendRealtimeInput({media:{data:b,mimeType:'image/jpeg'}})}catch(x){}}).catch(function(){})},'image/jpeg',.5)}}catch(x){}
+},1200)
+}
+},
+onmessage:async function(msg){
+if(S.closing)return;
+try{
+if(msg.toolCall&&msg.toolCall.functionCalls){for(var i=0;i<msg.toolCall.functionCalls.length;i++){var fc=msg.toolCall.functionCalls[i];var r=toolCall(fc);try{S.sess.sendToolResponse({functionResponses:{id:fc.id,name:fc.name,response:{result:r}}})}catch(x){}}}
+if(msg.serverContent&&msg.serverContent.outputTranscription)S.cout+=msg.serverContent.outputTranscription.text;
+if(msg.serverContent&&msg.serverContent.inputTranscription)S.cin+=msg.serverContent.inputTranscription.text;
+if(msg.serverContent&&msg.serverContent.turnComplete){
+var u=S.cin.trim(),a=S.cout.trim();
+if(u)S.trans.push({id:Math.random().toString(36).substr(2,9),role:'u',text:u,ts:Date.now(),subj:S.subj,mode:isTxt?'t':'v'});
+if(a){S.trans.push({id:Math.random().toString(36).substr(2,9),role:'t',text:a,ts:Date.now()});chkPraise(a)}
+updMsgs();S.cin='';S.cout='';
+if(isTxt){setStatus('LISTENING');E.sbtn.disabled=false;E.tin.focus()}else setStatus('LISTENING')
+}
+if(msg.serverContent&&msg.serverContent.modelTurn&&msg.serverContent.modelTurn.parts){
+var p=msg.serverContent.modelTurn.parts[0];
+if(p&&p.inlineData&&p.inlineData.data){
+setStatus('SPEAKING');
+try{
+if(isTxt&&!S.actxOut)S.actxOut=new(window.AudioContext||window.webkitAudioContext)({sampleRate:24000});
+var ax=S.actxOut;
+if(ax&&ax.state!=='closed'){S.nextT=Math.max(S.nextT,ax.currentTime);var buf=await decAud(dec(p.inlineData.data),ax,24000,1);var src=ax.createBufferSource();src.buffer=buf;src.connect(ax.destination);src.addEventListener('ended',function(){S.srcs.delete(src)});src.start(S.nextT);S.nextT+=buf.duration;S.srcs.add(src)}
+}catch(x){}
+}
+}
+if(msg.serverContent&&msg.serverContent.interrupted){S.srcs.forEach(function(s){try{s.stop()}catch(x){}});S.srcs.clear();S.nextT=0;if(!isTxt)setStatus('LISTENING')}
+}catch(x){console.warn('Msg:',x)}
+},
+onerror:function(e){console.error('Sess:',e);if(!S.closing){setStatus('ERROR');toast('Sessiefout: '+((e&&e.message)||'onbekend'),'e');stopSess()}},
+onclose:function(){if(!S.closing)stopSess()}
+}}
+
+function loadAI(key){
+return new Promise(function(ok,no){
+if(S.ai){ok(S.ai);return}
+showL('AI laden...');
+var sc=document.createElement('script');sc.type='module';
+sc.textContent='try{var m=await import("https://esm.sh/@google/genai@1.34.0");window.__GAI=m.GoogleGenAI;window.__GOK=true}catch(e){window.__GERR=e.message;window.__GOK=false}';
+document.head.appendChild(sc);
+var att=0;var iv=setInterval(function(){
+att++;
+if(window.__GOK===true){clearInterval(iv);try{S.ai=new window.__GAI({apiKey:key});hideL();ok(S.ai)}catch(e){hideL();no(new Error('AI init: '+e.message))}}
+else if(window.__GOK===false){clearInterval(iv);hideL();no(new Error('AI laden: '+(window.__GERR||'?')))}
+else if(att>=100){clearInterval(iv);hideL();no(new Error('Tijdslimiet AI'))}
+},100)
+})}
+
+async function startTxt(msg){
+if(!S.key){showApiModal();return}
+E.sbtn.disabled=true;
+try{
+setStatus('CONNECTING');showL('Verbinden...');
+var ai;try{ai=await loadAI(S.key)}catch(e){hideL();setStatus('ERROR');toast(e.message,'e');E.sbtn.disabled=false;return}
+showL('Voorbereiden...');
+S.txtMode=true;S.closing=false;
+try{S.sess=await ai.live.connect({model:'gemini-2.5-flash-native-audio-preview-09-2025',callbacks:sessCb(true),config:sessCfg()});
+if(msg)setTimeout(function(){try{S.sess.sendRealtimeInput({text:msg})}catch(x){}},500)
+}catch(e){hideL();setStatus('ERROR');toast('Verbinding: '+((e&&e.message)||'onbekend'),'e');E.sbtn.disabled=false;return}
+hideL()
+}catch(e){hideL();setStatus('ERROR');toast(e.message,'e');E.sbtn.disabled=false}
+}
+
+async function startSess(){
+if(!S.key){showApiModal();return}
+E.cbtn.disabled=true;
+try{
+setStatus('CONNECTING');showL('Voorbereiden...');
+var ai;try{ai=await loadAI(S.key)}catch(e){hideL();setStatus('ERROR');toast(e.message,'e');E.cbtn.disabled=false;return}
+showL('Camera/microfoon...');
+try{
+S.stream=await Promise.race([
+navigator.mediaDevices.getUserMedia({audio:true,video:{width:{ideal:640},height:{ideal:480}}}),
+new Promise(function(_,rj){setTimeout(function(){rj(new Error('Tijdslimiet'))},15000)})
+])
+}catch(e){hideL();setStatus('ERROR');toast('Media: '+((e&&e.message)||'niet beschikbaar'),'e');E.cbtn.disabled=false;return}
+E.vid.srcObject=S.stream;
+try{S.actxIn=new(window.AudioContext||window.webkitAudioContext)({sampleRate:16000});S.actxOut=new(window.AudioContext||window.webkitAudioContext)({sampleRate:24000})}
+catch(e){hideL();setStatus('ERROR');toast('Audio: '+e.message,'e');if(S.stream){S.stream.getTracks().forEach(function(t){t.stop()});S.stream=null}E.cbtn.disabled=false;return}
+S.nextT=0;S.closing=false;S.txtMode=false;
+showL('Gemini verbinden...');
+try{S.sess=await ai.live.connect({model:'gemini-2.5-flash-native-audio-preview-09-2025',callbacks:sessCb(false),config:sessCfg()})}
+catch(e){hideL();setStatus('ERROR');toast('Verbinding: '+((e&&e.message)||'onbekend'),'e');if(S.stream){S.stream.getTracks().forEach(function(t){t.stop()});S.stream=null}if(S.actxIn)try{S.actxIn.close()}catch(x){}S.actxIn=null;if(S.actxOut)try{S.actxOut.close()}catch(x){}S.actxOut=null;E.cbtn.disabled=false;return}
+hideL();E.cbtn.disabled=false
+}catch(e){hideL();setStatus('ERROR');toast(e.message,'e');E.cbtn.disabled=false}
+}
+
+async function stopSess(){
+if(S.closing)return;S.closing=true;
+if(S.fint){clearInterval(S.fint);S.fint=null}
+try{if(S.sess)S.sess.close()}catch(x){}S.sess=null;
+if(S.stream){S.stream.getTracks().forEach(function(t){try{t.stop()}catch(x){}});S.stream=null}
+if(S.actxIn&&S.actxIn.state!=='closed')try{await S.actxIn.close()}catch(x){}S.actxIn=null;
+if(S.actxOut&&S.actxOut.state!=='closed')try{await S.actxOut.close()}catch(x){}S.actxOut=null;
+S.srcs.forEach(function(s){try{s.stop()}catch(x){}});S.srcs.clear();
+S.closing=false;S.txtMode=false;setStatus('IDLE')
+}
+
+function sendTxt(){
+var t=E.tin.value.trim();if(!t)return;
+E.tin.value='';E.tin.style.height='auto';
+S.trans.push({id:Math.random().toString(36).substr(2,9),role:'u',text:t,ts:Date.now(),subj:S.subj,mode:'t'});
+updMsgs();
+if(!S.sess){startTxt(t);return}
+try{setStatus('THINKING');S.sess.sendRealtimeInput({text:t})}
+catch(e){toast('Verzenden mislukt','e');setStatus('LISTENING')}
+}
+
+E.tin.addEventListener('input',function(){this.style.height='auto';this.style.height=Math.min(this.scrollHeight,96)+'px'});
+E.tin.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendTxt()}});
+E.sbtn.addEventListener('click',sendTxt);
+E.hints.querySelectorAll('.hchip').forEach(function(c){c.addEventListener('click',function(){E.tin.value=this.dataset.t;E.tin.focus();E.tin.style.height='auto';E.tin.style.height=Math.min(E.tin.scrollHeight,96)+'px'})});
+
+E.cbtn.addEventListener('click',async function(){
+if(E.cbtn.disabled)return;
+if(S.status==='IDLE'||S.status==='ERROR'){
+await startSess();
+if(S.status!=='ERROR'&&S.status!=='IDLE'){E.cbtn.className='cbtn stp';E.btxt.textContent='Stop';E.cbtn.querySelector('svg').outerHTML='<svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8 7a1 1 0 00-1 1v4a1 1 0 001 1h4a1 1 0 001-1V8a1 1 0 00-1-1H8z" clip-rule="evenodd"/></svg>'}
+}else{
+E.cbtn.disabled=true;await stopSess();E.cbtn.disabled=false;
+E.cbtn.className='cbtn go';E.btxt.textContent='Start';
+E.cbtn.querySelector('svg').outerHTML='<svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>'
+}
+});
+
+E.apiBtn=document.getElementById('apiBtn');E.apiIn=document.getElementById('apiIn');
+if(E.apiBtn){
+  function saveKey(){var k=E.apiIn.value.trim();if(k){S.key=k;localStorage.setItem('btx_key',k);hideApiModal();E.tin.focus()}else toast('Voer API-sleutel in','e')}
+  E.apiBtn.addEventListener('touchend',function(e){e.preventDefault();saveKey()});
+  E.apiBtn.addEventListener('click',saveKey);
+  E.apiIn.addEventListener('keydown',function(e){if(e.key==='Enter')saveKey()});
+  if(!S.key){showApiModal()}
+}
+
+setStatus('IDLE');updMsgs();loadR();
+setTimeout(function(){E.tin.focus()},500);
+console.log('✅ BioTechExpert Pro - met Dark Mode!');
+if('serviceWorker' in navigator){
+  window.addEventListener('load',function(){
+    navigator.serviceWorker.register('sw.js').then(function(r){console.log('✅ SW:',r.scope)}).catch(function(e){console.log('SW err:',e)});
+  });
+}
+})();
+</script>
+</body>
+</html>
